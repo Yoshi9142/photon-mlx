@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "photon-mlx"
+version = "0.1.0"
+readme = "README.md"
+license = "Apache-2.0"
+description = "Experimental hierarchical PHOTON inference engine for Apple Silicon"
+requires-python = ">=3.12"
+dependencies = [
+    "mlx>=0.33.0",
+    "transformers>=5.27.1",
+    "tokenizers>=0.23.3",
+    "huggingface_hub>=2.8.0",
+    "safetensors>=0.8.0",
+    "fastapi>=0.168.3",
+    "uvicorn>=0.58.0",
+    "jinja2>=3.1.6"
+]
+
+[project.scripts]
+photon-mlx = "photon_cli:main"
+
+[tool.setuptools]
+py-modules = [
+    "photon_mlx_v4",
+    "photon_mlx_quant",
+    "photon_hiergen_v4",
+    "photon_hiergen_mtp",
+    "photon_recgen",
+    "photon_mtp",
+    "photon_harmony",
+    "photon_server",
+    "quantize_photon",
+    "photon_cli"
+]
